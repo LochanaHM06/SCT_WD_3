@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Quiz Game</title>
+  <style>
+    body {
+  font-family: Arial, sans-serif;
+  padding: 20px;
+  background-color: #f4f4f4;
+}
+
+.quiz-container {
+  max-width: 500px;
+  margin: auto;
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+}
+
+li {
+  margin: 10px 0;
+  padding: 10px;
+  background: #ddd;
+  cursor: pointer;
+  border-radius: 5px;
+}
+
+li:hover {
+  background: #ccc;
+}
+</style>
+</head>
+<body>
+  <div class="quiz-container">
+    <h1 id="question">Question will appear here</h1>
+    <ul id="options"></ul>
+    <button onclick="nextQuestion()">Next</button>
+    <p id="score">Score: 0</p>
+  </div>
+  <script>
+  const questions = [
+  {
+    question: "What is the capital of France?",
+    options: ["Berlin", "Madrid", "Paris", "Rome"],
+    answer: "Paris"
+  },
+  {
+    question: "Which language runs in a web browser?",
+    options: ["Python", "Java", "C++", "JavaScript"],
+    answer: "JavaScript"
+  }
+];
+
+let current = 0;
+let score = 0;
+
+function loadQuestion() {
+  const q = questions[current];
+  document.getElementById("question").textContent = q.question;
+  const optionsList = document.getElementById("options");
+  optionsList.innerHTML = "";
+  q.options.forEach(option => {
+    const li = document.createElement("li");
+    li.textContent = option;
+    li.onclick = () => checkAnswer(option);
+    optionsList.appendChild(li);
+  });
+}
+
+function checkAnswer(selected) {
+  if (selected === questions[current].answer) {
+    score++;
+    document.getElementById("score").textContent = `Score: ${score}`;
+  }
+  nextQuestion();
+}
+
+function nextQuestion() {
+  current++;
+  if (current < questions.length) {
+    loadQuestion();
+  } else {
+    document.getElementById("question").textContent = "Quiz Completed!";
+    document.getElementById("options").innerHTML = "";
+  }
+}
+
+loadQuestion();
+</script>
+</body>
+</html>
